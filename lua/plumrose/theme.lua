@@ -6,31 +6,33 @@ local blend = require("plumrose.palette").blend
 local M = {}
 
 function M.get(c)
+  local surface = {
+    base = c.bg0,
+    panel = c.bg1,
+    raised = c.bg2,
+    separator = c.bg3,
+  }
+
   return {
-    -- Editor chrome. Derived tints (blend math shown so the palette table can
-    -- document them):
+    -- Editor chrome. Selection and search use low-opacity color washes.
     --   bg_selection     = blend(orchid, bg0, 0.28) = #573161
     --   bg_selection_dim = blend(orchid, bg0, 0.14) = #3b2342  (VisualNOS)
     --   bg_search        = blend(violet, bg0, 0.30) = #4e4063  (hue-separated
-    --                      from IncSearch's solid orchid on purpose)
-    --   bg_cursorline    = blend(orchid, bg1, 0.08) = #38253f  (bg1 kissed with
+    --                      from the orchid-tinted current match)
+    --   bg_cursorline    = blend(orchid, bg1, 0.08) = #38253f  (panel kissed with
     --                      the accent: visible but tinted, not just gray-lighter)
     ui = {
       fg = c.fg0,
       fg_alt = c.fg1,
       fg_dim = c.fg2,
       fg_gutter = c.fg3,
-      bg = c.bg0,
-      bg_alt = c.bg1,
-      bg_highlight = c.bg2,
-      bg_float = c.bg1,
-      bg_selection = blend(c.orchid, c.bg0, 0.28),
-      bg_selection_dim = blend(c.orchid, c.bg0, 0.14),
-      bg_search = blend(c.violet, c.bg0, 0.30),
-      bg_cursorline = blend(c.orchid, c.bg1, 0.08),
+      surface = surface,
+      bg_selection = blend(c.orchid, surface.base, 0.28),
+      bg_selection_dim = blend(c.orchid, surface.base, 0.14),
+      bg_search = blend(c.violet, surface.base, 0.30),
+      bg_cursorline = blend(c.orchid, surface.panel, 0.08),
       cursor = c.orchid,
-      cursor_fg = c.bg0,
-      border = c.bg3,
+      cursor_fg = surface.base,
       accent = c.orchid,
     },
 
@@ -81,16 +83,16 @@ function M.get(c)
       add = c.green,
       change = c.blue,
       delete = c.red,
-      add_bg = blend(c.green, c.bg0, 0.18),
-      change_bg = blend(c.blue, c.bg0, 0.18),
-      delete_bg = blend(c.red, c.bg0, 0.18),
+      add_bg = blend(c.green, surface.base, 0.18),
+      change_bg = blend(c.blue, surface.base, 0.18),
+      delete_bg = blend(c.red, surface.base, 0.18),
     },
 
     -- Terminal ANSI 0..15. Applied to vim.g.terminal_color_* in init.lua.
     -- (0 bg2, 1 red, 2 green, 3 yellow, 4 blue, 5 orchid, 6 teal, 7 fg1,
     --  8 fg3, 9 rosewater, 10 green, 11 peach, 12 sky, 13 pink, 14 sky, 15 fg0)
     term = {
-      c.bg2, c.red, c.green, c.yellow,
+      surface.raised, c.red, c.green, c.yellow,
       c.blue, c.orchid, c.teal, c.fg1,
       c.fg3, c.rosewater, c.green, c.peach,
       c.sky, c.pink, c.sky, c.fg0,

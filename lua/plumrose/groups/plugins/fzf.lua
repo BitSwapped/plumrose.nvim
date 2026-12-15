@@ -7,23 +7,23 @@ local M = {}
 
 function M.get(t, c, _config)
   local ui, s = t.ui, t.syn
-  local backdrop = palette.darken(c.bg0, 0.40)
+  local backdrop = palette.darken(ui.surface.base, 0.40)
 
   return {
     -- Window chrome
-    FzfLuaNormal = { fg = ui.fg_alt, bg = ui.bg_float },
-    FzfLuaBorder = { fg = ui.border, bg = ui.bg_float },
-    FzfLuaTitle = { fg = ui.accent, bg = ui.bg_float, bold = true },
-    FzfLuaTitleFlags = { fg = ui.fg_dim, bg = ui.bg_float },
+    FzfLuaNormal = { fg = ui.fg_alt, bg = ui.surface.panel },
+    FzfLuaBorder = { fg = ui.surface.separator, bg = ui.surface.panel },
+    FzfLuaTitle = { fg = ui.accent, bg = ui.surface.panel, bold = true },
+    FzfLuaTitleFlags = { fg = ui.fg_dim, bg = ui.surface.panel },
     FzfLuaBackdrop = { bg = backdrop },
-    FzfLuaHelpNormal = { fg = ui.fg_alt, bg = ui.bg_float },
-    FzfLuaHelpBorder = { fg = ui.border, bg = ui.bg_float },
-    FzfLuaPreviewNormal = { fg = ui.fg_alt, bg = ui.bg_float },
-    FzfLuaPreviewBorder = { fg = ui.border, bg = ui.bg_float },
-    FzfLuaPreviewTitle = { fg = ui.accent, bg = ui.bg_float, bold = true },
+    FzfLuaHelpNormal = { fg = ui.fg_alt, bg = ui.surface.panel },
+    FzfLuaHelpBorder = { fg = ui.surface.separator, bg = ui.surface.panel },
+    FzfLuaPreviewNormal = { fg = ui.fg_alt, bg = ui.surface.panel },
+    FzfLuaPreviewBorder = { fg = ui.surface.separator, bg = ui.surface.panel },
+    FzfLuaPreviewTitle = { fg = ui.accent, bg = ui.surface.panel, bold = true },
 
     -- Cursor / lines
-    FzfLuaCursor = { fg = ui.cursor_fg, bg = ui.accent },
+    FzfLuaCursor = { link = "PmenuSel" },
     FzfLuaCursorLine = { bg = ui.bg_cursorline },
     FzfLuaCursorLineNr = { fg = ui.accent, bg = ui.bg_cursorline, bold = true },
 
@@ -57,10 +57,10 @@ function M.get(t, c, _config)
     FzfLuaCmdGlobal = { fg = ui.fg_dim },
 
     -- Scrollbars
-    FzfLuaScrollBorderEmpty = { fg = c.bg3 },
-    FzfLuaScrollBorderFull = { fg = ui.border },
-    FzfLuaScrollFloatEmpty = { fg = c.bg3 },
-    FzfLuaScrollFloatFull = { fg = ui.border },
+    FzfLuaScrollBorderEmpty = { fg = ui.surface.separator },
+    FzfLuaScrollBorderFull = { fg = ui.surface.separator },
+    FzfLuaScrollFloatEmpty = { fg = ui.surface.separator },
+    FzfLuaScrollFloatFull = { fg = ui.surface.separator },
 
     -- Embedded fzf colors (the TUI inside the window)
     FzfLuaFzfNormal = { fg = ui.fg },
@@ -72,10 +72,10 @@ function M.get(t, c, _config)
     FzfLuaFzfSpinner = { fg = s.special },
     FzfLuaFzfHeader = { fg = ui.fg_dim },
     FzfLuaFzfInfo = { fg = s.builtin },
-    FzfLuaFzfSeparator = { fg = ui.border },
-    FzfLuaFzfBorder = { fg = ui.border },
-    FzfLuaFzfScrollbar = { fg = ui.border },
-    FzfLuaFzfGutter = { fg = c.bg3 },
+    FzfLuaFzfSeparator = { fg = ui.surface.separator },
+    FzfLuaFzfBorder = { fg = ui.surface.separator },
+    FzfLuaFzfScrollbar = { fg = ui.surface.separator },
+    FzfLuaFzfGutter = { fg = ui.surface.separator },
     FzfLuaFzfQuery = { fg = ui.fg },
   }
 end

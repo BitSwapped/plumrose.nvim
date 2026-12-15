@@ -17,15 +17,15 @@ local LEVELS = {
 
 function M.get(t, c, _config)
   local ui, s, d = t.ui, t.syn, t.diag
-  local backdrop = palette.darken(c.bg0, 0.40)
+  local backdrop = palette.darken(ui.surface.base, 0.40)
 
   local groups = {
     -- Window chrome
-    SnacksNormal = { fg = ui.fg_alt, bg = ui.bg_float },
-    SnacksNormalNC = { fg = ui.fg_alt, bg = ui.bg_float },
-    SnacksTitle = { fg = ui.accent, bg = ui.bg_float, bold = true },
+    SnacksNormal = { fg = ui.fg_alt, bg = ui.surface.panel },
+    SnacksNormalNC = { fg = ui.fg_alt, bg = ui.surface.panel },
+    SnacksTitle = { fg = ui.accent, bg = ui.surface.panel, bold = true },
     SnacksBackdrop = { bg = backdrop },
-    SnacksFooter = { fg = ui.fg_dim, bg = ui.bg_float },
+    SnacksFooter = { fg = ui.fg_dim, bg = ui.surface.panel },
     SnacksFooterKey = { fg = d.info },
     SnacksFooterDesc = { fg = ui.fg_dim },
     SnacksWinBar = { fg = ui.accent },
@@ -33,7 +33,7 @@ function M.get(t, c, _config)
     SnacksWinKey = { fg = s.keyword },
     SnacksWinKeySep = { fg = ui.fg_gutter },
     SnacksWinKeyDesc = { fg = s.func },
-    SnacksWinSeparator = { fg = ui.border },
+    SnacksWinSeparator = { fg = ui.surface.separator },
 
     -- Dashboard
     SnacksDashboardNormal = { link = "Normal" },
@@ -49,8 +49,8 @@ function M.get(t, c, _config)
     SnacksDashboardFooter = { fg = c.violet, italic = true },
 
     -- Indent (same vocabulary as ibl.lua)
-    SnacksIndent = { fg = c.bg3, nocombine = true },
-    SnacksIndentBlank = { fg = c.bg3, nocombine = true },
+    SnacksIndent = { fg = ui.surface.separator, nocombine = true },
+    SnacksIndentBlank = { fg = ui.surface.separator, nocombine = true },
     SnacksIndentScope = { fg = ui.bg_selection, nocombine = true },
     SnacksIndentChunk = { fg = ui.bg_selection, nocombine = true },
 
@@ -58,10 +58,10 @@ function M.get(t, c, _config)
     SnacksDim = { fg = ui.fg_gutter },
 
     -- Input
-    SnacksInputNormal = { fg = ui.fg_alt, bg = ui.bg_float },
+    SnacksInputNormal = { fg = ui.fg_alt, bg = ui.surface.panel },
     SnacksInputIcon = { fg = d.hint },
-    SnacksInputBorder = { fg = d.info, bg = ui.bg_float },
-    SnacksInputTitle = { fg = d.info, bg = ui.bg_float, bold = true },
+    SnacksInputBorder = { fg = d.info, bg = ui.surface.panel },
+    SnacksInputTitle = { fg = d.info, bg = ui.surface.panel, bold = true },
     SnacksInputPrompt = { fg = d.info },
 
     -- Scratch / statuscolumn / zen
@@ -81,7 +81,7 @@ function M.get(t, c, _config)
   groups.SnacksNotifierHistory = { fg = ui.fg_alt }
   groups.SnacksNotifierHistoryTitle = { fg = ui.accent, bold = true }
   groups.SnacksNotifierHistoryDateTime = { fg = ui.fg_dim }
-  groups.SnacksNotifierMinimal = { fg = ui.fg_alt, bg = ui.bg_float }
+  groups.SnacksNotifierMinimal = { fg = ui.fg_alt, bg = ui.surface.panel }
 
   return groups
 end

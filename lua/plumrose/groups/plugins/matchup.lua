@@ -17,7 +17,7 @@ function M.get(t, _c, _config)
     MatchWord = { fg = ui.accent, underline = true },
 
     -- background between matches (opt-in feature)
-    MatchBackground = { bg = ui.bg_highlight },
+    MatchBackground = { bg = ui.surface.raised },
 
     -- offscreen virtual text (the little end-symbol)
     MatchupVirtualText = { fg = ui.accent, bold = true },

@@ -12,8 +12,8 @@ function M.get(t, _c, _config)
     MiniFilesDirectory = { link = "Directory" },
     MiniFilesFile = { fg = ui.fg_alt },
     MiniFilesNormal = { link = "NormalFloat" },
-    MiniFilesTitle = { fg = ui.fg_dim, bg = ui.bg_float },
-    MiniFilesTitleFocused = { fg = ui.accent, bg = ui.bg_float, bold = true },
+    MiniFilesTitle = { fg = ui.fg_dim, bg = ui.surface.panel },
+    MiniFilesTitleFocused = { fg = ui.accent, bg = ui.surface.panel, bold = true },
   }
 end
 

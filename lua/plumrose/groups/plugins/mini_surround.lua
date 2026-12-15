@@ -1,6 +1,5 @@
 -- mini.surround. Single group (lua/mini/surround.lua:1244): the temporary
--- preview of the requested surrounding. Softer than the IncSearch default —
--- the selection tint reads as "marked region", not "search hit".
+-- preview of the requested surrounding, using the same restrained selection tint.
 local M = {}
 
 function M.get(t, _c, _config)

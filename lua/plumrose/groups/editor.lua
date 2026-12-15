@@ -8,13 +8,13 @@ function M.get(t, c, _config)
   local groups = {}
 
   -- Base -------------------------------------------------------------------
-  groups.Normal = { fg = ui.fg, bg = ui.bg }
-  groups.NormalNC = { link = "Normal" } -- phase 2: dim_inactive gives it bg_alt
-  groups.NormalFloat = { fg = ui.fg, bg = ui.bg_float }
-  groups.FloatBorder = { fg = ui.border, bg = ui.bg_float }
-  groups.FloatTitle = { fg = ui.accent, bg = ui.bg_float, bold = true }
-  groups.FloatShadow = { bg = c.bg3 }
-  groups.FloatShadowThrough = { bg = c.bg3 }
+  groups.Normal = { fg = ui.fg, bg = ui.surface.base }
+  groups.NormalNC = { link = "Normal" } -- dim_inactive moves it onto the panel surface
+  groups.NormalFloat = { fg = ui.fg, bg = ui.surface.panel }
+  groups.FloatBorder = { fg = ui.surface.separator, bg = ui.surface.panel }
+  groups.FloatTitle = { fg = ui.accent, bg = ui.surface.panel, bold = true }
+  groups.FloatShadow = { bg = ui.surface.separator }
+  groups.FloatShadowThrough = { bg = ui.surface.separator }
 
   -- Cursor -----------------------------------------------------------------
   -- Cursor is a solid orchid block; fg/bg swap is the classic look.
@@ -26,44 +26,43 @@ function M.get(t, c, _config)
   groups.CursorLine = { bg = ui.bg_cursorline }
   groups.CursorColumn = { link = "CursorLine" }
   -- ColorColumn is a stronger surface stripe than CursorLine (bg2 vs the tint).
-  groups.ColorColumn = { bg = ui.bg_highlight }
+  groups.ColorColumn = { bg = ui.surface.raised }
 
   -- Gutter -----------------------------------------------------------------
   groups.LineNr = { fg = ui.fg_gutter }
   groups.CursorLineNr = { fg = ui.accent, bg = ui.bg_cursorline, bold = true }
-  groups.SignColumn = { fg = ui.fg_gutter, bg = ui.bg }
+  groups.SignColumn = { fg = ui.fg_gutter, bg = ui.surface.base }
   groups.CursorLineSign = { fg = ui.fg_gutter, bg = ui.bg_cursorline }
-  groups.FoldColumn = { fg = ui.fg_gutter, bg = ui.bg }
+  groups.FoldColumn = { fg = ui.fg_gutter, bg = ui.surface.base }
   groups.CursorLineFold = { fg = ui.accent, bg = ui.bg_cursorline }
-  groups.Folded = { fg = ui.fg_dim, bg = ui.bg_alt, italic = true }
+  groups.Folded = { fg = ui.fg_dim, bg = ui.surface.panel, italic = true }
 
   -- Windows / bars -----------------------------------------------------------
-  groups.WinSeparator = { fg = ui.border, bg = ui.bg }
+  groups.WinSeparator = { fg = ui.surface.separator, bg = ui.surface.base }
   groups.VertSplit = { link = "WinSeparator" } -- legacy alias, 0.10 still has it
-  groups.WinBar = { fg = ui.fg_alt, bg = ui.bg }
-  groups.WinBarNC = { fg = ui.fg_dim, bg = ui.bg }
+  groups.WinBar = { fg = ui.fg_alt, bg = ui.surface.base }
+  groups.WinBarNC = { fg = ui.fg_dim, bg = ui.surface.base }
   groups.MsgArea = { fg = ui.fg_alt }
-  groups.MsgSeparator = { fg = ui.border }
+  groups.MsgSeparator = { fg = ui.surface.separator }
 
-  groups.StatusLine = { fg = ui.fg_alt, bg = ui.bg_highlight }
-  groups.StatusLineNC = { fg = ui.fg_dim, bg = ui.bg_alt }
+  groups.StatusLine = { fg = ui.fg_alt, bg = ui.surface.raised }
+  groups.StatusLineNC = { fg = ui.fg_dim, bg = ui.surface.panel }
   groups.StatusLineTerm = { link = "StatusLine" }
   groups.StatusLineTermNC = { link = "StatusLineNC" }
 
-  groups.TabLine = { fg = ui.fg_dim, bg = ui.bg_alt }
-  -- Active tab: accent text on the selection tint, not a solid accent block —
-  -- solid orchid is reserved for cursor/search/identity chips.
+  groups.TabLine = { fg = ui.fg_dim, bg = ui.surface.panel }
+  -- Active tab: accent text on the selection tint; solid orchid stays with the cursor.
   groups.TabLineSel = { fg = ui.accent, bg = ui.bg_selection, bold = true }
-  groups.TabLineFill = { fg = ui.fg_gutter, bg = ui.bg }
+  groups.TabLineFill = { fg = ui.fg_gutter, bg = ui.surface.base }
 
   -- Popup menu ---------------------------------------------------------------
-  groups.Pmenu = { fg = ui.fg_alt, bg = ui.bg_alt }
+  groups.Pmenu = { fg = ui.fg_alt, bg = ui.surface.panel }
   groups.PmenuSel = { fg = ui.fg, bg = ui.bg_selection }
-  groups.PmenuSbar = { bg = ui.bg_highlight }
-  groups.PmenuThumb = { bg = ui.border }
-  groups.PmenuMatch = { fg = ui.accent, bg = ui.bg_alt, bold = true }
+  groups.PmenuSbar = { bg = ui.surface.raised }
+  groups.PmenuThumb = { bg = ui.surface.separator }
+  groups.PmenuMatch = { fg = ui.accent, bg = ui.surface.panel, bold = true }
   groups.PmenuMatchSel = { fg = ui.accent, bg = ui.bg_selection, bold = true }
-  groups.PmenuKind = { fg = ui.fg_dim, bg = ui.bg_alt, italic = true }
+  groups.PmenuKind = { fg = ui.fg_dim, bg = ui.surface.panel, italic = true }
   groups.PmenuKindSel = { fg = ui.fg_dim, bg = ui.bg_selection, italic = true }
   groups.WildMenu = { link = "PmenuSel" }
 
@@ -72,11 +71,9 @@ function M.get(t, c, _config)
   -- Non-owning selection: same hue, half the strength, so it still reads as a
   -- selection instead of a plain grey surface.
   groups.VisualNOS = { bg = ui.bg_selection_dim }
-  -- Search: violet-tinted wash, hue-separated from IncSearch's solid orchid
-  -- so the current match pops against the other hits without extra noise.
+  -- Search uses a violet wash; the current match gets orchid text on a stronger tint.
   groups.Search = { fg = ui.fg, bg = ui.bg_search }
-  -- IncSearch/CurSearch: solid orchid, bg0 text (7.2:1, user-approved).
-  groups.IncSearch = { fg = ui.cursor_fg, bg = ui.accent }
+  groups.IncSearch = { fg = ui.accent, bg = ui.bg_selection, bold = true }
   groups.CurSearch = { link = "IncSearch" }
   groups.Substitute = { fg = ui.cursor_fg, bg = c.peach }
 
@@ -101,7 +98,7 @@ function M.get(t, c, _config)
   groups.MatchParen = { fg = ui.accent, bold = true }
 
   -- Quickfix -------------------------------------------------------------------
-  groups.QuickFixLine = { bg = ui.bg_highlight, bold = true }
+  groups.QuickFixLine = { bg = ui.surface.raised, bold = true }
   groups.qfLineNr = { fg = ui.fg_dim }
   groups.qfFileName = { fg = ui.fg_alt }
 

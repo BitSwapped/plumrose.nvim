@@ -148,7 +148,7 @@ function M.build(theme, colors, config)
   -- dim_inactive: non-current windows sit on bg1 (:help NormalNC). Applied
   -- before transparent so transparent wins if both are set.
   if config.dim_inactive then
-    groups.NormalNC = { fg = theme.ui.fg, bg = theme.ui.bg_alt }
+    groups.NormalNC = { fg = theme.ui.fg, bg = theme.ui.surface.panel }
   end
   if config.transparent then
     for _, name in ipairs(TRANSPARENT) do

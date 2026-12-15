@@ -3,8 +3,8 @@
 -- the selection tint so it reads as "you are here". v3 (Ibl*) + v2 legacy.
 local M = {}
 
-function M.get(t, c, _config)
-  local guide = c.bg3
+function M.get(t, _c, _config)
+  local guide = t.ui.surface.separator
   local scope = t.ui.bg_selection
 
   return {

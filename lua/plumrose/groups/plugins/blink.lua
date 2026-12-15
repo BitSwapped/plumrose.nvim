@@ -10,8 +10,8 @@ function M.get(t, _c, _config)
 
   local groups = {
     -- menu
-    BlinkCmpMenu = { fg = ui.fg_alt, bg = ui.bg_float },
-    BlinkCmpMenuBorder = { fg = ui.border, bg = ui.bg_float },
+    BlinkCmpMenu = { fg = ui.fg_alt, bg = ui.surface.panel },
+    BlinkCmpMenuBorder = { fg = ui.surface.separator, bg = ui.surface.panel },
     BlinkCmpMenuSelection = { fg = ui.fg, bg = ui.bg_selection },
 
     -- label / text of an item
@@ -23,8 +23,8 @@ function M.get(t, _c, _config)
     BlinkCmpSource = { fg = ui.fg_gutter },
 
     -- scrollbar
-    BlinkCmpScrollBarThumb = { bg = ui.border },
-    BlinkCmpScrollBarGutter = { bg = ui.bg_alt },
+    BlinkCmpScrollBarThumb = { bg = ui.surface.separator },
+    BlinkCmpScrollBarGutter = { bg = ui.surface.panel },
 
     -- inline ghost text
     BlinkCmpGhostText = { fg = ui.fg_gutter },
@@ -32,7 +32,7 @@ function M.get(t, _c, _config)
     -- documentation / signature windows
     BlinkCmpDoc = { link = "NormalFloat" },
     BlinkCmpDocBorder = { link = "FloatBorder" },
-    BlinkCmpDocSeparator = { fg = ui.border },
+    BlinkCmpDocSeparator = { fg = ui.surface.separator },
     BlinkCmpDocCursorLine = { bg = ui.bg_cursorline },
     BlinkCmpSignatureHelp = { link = "NormalFloat" },
     BlinkCmpSignatureHelpBorder = { link = "FloatBorder" },

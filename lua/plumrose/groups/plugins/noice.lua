@@ -16,21 +16,21 @@ function M.get(t, _c, _config)
     NoiceCmdlineIcon = { fg = s.keyword },
     NoiceCmdlineIconSearch = { fg = s.number },
     NoiceCmdlinePrompt = { fg = ui.accent, bold = true },
-    NoiceCmdlinePopup = { fg = s.func, bg = ui.bg },
+    NoiceCmdlinePopup = { fg = s.func, bg = ui.surface.base },
     NoiceCmdlinePopupBorder = { fg = s.func },
     NoiceCmdlinePopupBorderSearch = { fg = s.number },
     NoiceCmdlinePopupTitle = { fg = s.keyword, bold = true },
 
     -- Confirm (ported)
-    NoiceConfirm = { fg = ui.fg, bg = ui.bg_float },
-    NoiceConfirmBorder = { fg = ui.border },
+    NoiceConfirm = { fg = ui.fg, bg = ui.surface.panel },
+    NoiceConfirmBorder = { fg = ui.surface.separator },
 
     -- Mini (ported)
-    NoiceMini = { fg = s.keyword, bg = ui.bg_alt },
+    NoiceMini = { fg = s.keyword, bg = ui.surface.panel },
 
     -- Progress bar (ported): done = property fill with bg0 text
     NoiceFormatProgressDone = { fg = ui.cursor_fg, bg = s.property },
-    NoiceFormatProgressTodo = { bg = ui.bg_alt },
+    NoiceFormatProgressTodo = { bg = ui.surface.panel },
 
     -- Popup / split chrome
     NoicePopup = { link = "NormalFloat" },
@@ -39,14 +39,14 @@ function M.get(t, _c, _config)
     NoiceSplitBorder = { link = "FloatBorder" },
 
     -- Popupmenu (completion)
-    NoicePopupmenu = { fg = ui.fg_alt, bg = ui.bg_float },
+    NoicePopupmenu = { fg = ui.fg_alt, bg = ui.surface.panel },
     NoicePopupmenuBorder = { link = "FloatBorder" },
     NoicePopupmenuMatch = { fg = ui.accent, bold = true },
     NoicePopupmenuSelected = { fg = ui.fg, bg = ui.bg_selection },
 
     -- Scrollbar
-    NoiceScrollbar = { bg = ui.bg_alt },
-    NoiceScrollbarThumb = { bg = ui.border },
+    NoiceScrollbar = { bg = ui.surface.panel },
+    NoiceScrollbarThumb = { bg = ui.surface.separator },
 
     -- Misc
     NoiceCursor = { link = "Cursor" },
@@ -67,7 +67,7 @@ function M.get(t, _c, _config)
     NoiceFormatEvent = { fg = ui.fg_gutter },
     NoiceFormatKind = { fg = ui.fg_gutter },
     NoiceFormatDate = { fg = s.special },
-    NoiceFormatConfirm = { bg = ui.bg_alt },
+    NoiceFormatConfirm = { bg = ui.surface.panel },
     NoiceFormatConfirmDefault = { bg = ui.bg_selection },
     NoiceFormatTitle = { fg = ui.accent, bold = true },
   }

@@ -44,7 +44,7 @@ function M.get(t, _c, _config)
 
     -- Misc
     GrugFarVisualBufrange = { bg = ui.bg_selection },
-    GrugFarCurrentMatch = { fg = ui.cursor_fg, bg = ui.accent },
+    GrugFarCurrentMatch = { fg = ui.accent, bg = ui.bg_selection, bold = true },
   }
 end
 

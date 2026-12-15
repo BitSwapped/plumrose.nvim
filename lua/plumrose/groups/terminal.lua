@@ -7,7 +7,7 @@ function M.get(t, _c, _config)
   local ui = t.ui
   return {
     TermCursor = { link = "Cursor" },
-    TermCursorNC = { fg = ui.cursor, bg = ui.bg_alt },
+    TermCursorNC = { fg = ui.cursor, bg = ui.surface.panel },
   }
 end
 

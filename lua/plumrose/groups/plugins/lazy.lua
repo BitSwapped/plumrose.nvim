@@ -7,13 +7,13 @@ function M.get(t, _c, _config)
 
   return {
     -- Header / title
-    LazyH1 = { fg = ui.cursor_fg, bg = ui.accent, bold = true }, -- home button
+    LazyH1 = { fg = ui.accent, bg = ui.bg_selection, bold = true }, -- home button
     LazyH2 = { fg = ui.fg, bold = true }, -- section titles
 
     -- Chrome
     LazyNormal = { link = "NormalFloat" },
-    LazyButton = { fg = ui.fg_alt, bg = ui.bg_alt },
-    LazyButtonActive = { fg = ui.cursor_fg, bg = ui.accent, bold = true },
+    LazyButton = { fg = ui.fg_alt, bg = ui.surface.panel },
+    LazyButtonActive = { fg = ui.accent, bg = ui.bg_selection, bold = true },
 
     -- Text / provenance
     LazyComment = { fg = ui.fg_gutter },
