@@ -37,28 +37,28 @@ function M.get(c)
       keyword = c.orchid,
       ["keyword.return"] = c.pink,
       exception = c.pink,
-      storage = c.violet, -- local, const
-      ["string"] = c.green,
+      storage = c.heather, -- local, const
+      ["string"] = c.sage,
       ["string.escape"] = c.pink,
-      number = c.peach,
+      number = c.clay,
       boolean = c.peach,
-      constant = c.peach,
-      func = c.blue, -- "function" is a reserved Lua word
+      constant = c.gold,
+      func = c.dustyblue, -- "function" is a reserved Lua word
       builtin = c.sky, -- builtin functions
       variable = c.fg0,
       ["variable.builtin"] = c.rosewater,
-      type = c.yellow,
+      type = c.gold,
       parameter = c.maroon,
-      property = c.fg1,
-      module = c.teal,
+      property = c.dustyblue,
+      module = c.eucalyptus,
       operator = c.fg2,
       punctuation = c.fg2,
       preproc = c.violet,
-      attribute = c.violet,
+      attribute = c.heather,
       comment = c.fg3,
       special = c.pink,
       tag = c.pink,
-      ["tag.attribute"] = c.violet,
+      ["tag.attribute"] = c.heather,
     },
 
     -- Diagnostics: error red, warn yellow, info sky, hint teal, ok green.
