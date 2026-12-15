@@ -6,35 +6,35 @@
 local M = {}
 
 local COLORS = {
-  -- background / foreground ramps (dark plum)
-  bg0 = "#1d171f", -- oklch(0.214 0.019 315)
-  bg1 = "#26202a", -- oklch(0.254 0.021 315)
-  bg2 = "#322a36", -- oklch(0.300 0.023 315)
-  bg3 = "#403845", -- oklch(0.355 0.024 312)
-  fg0 = "#f4e6f7", -- oklch(0.940 0.028 320)
-  fg1 = "#d2c2d8", -- oklch(0.835 0.034 318)
-  fg2 = "#ad9eb4", -- oklch(0.720 0.036 315)
-  fg3 = "#8a7e91", -- oklch(0.610 0.032 313)
+  -- background / foreground ramps (deep plum)
+  bg0 = "#1f1523", -- oklch(0.214 0.032 315)
+  bg1 = "#291e2e", -- oklch(0.254 0.034 315)
+  bg2 = "#35283b", -- oklch(0.300 0.037 315)
+  bg3 = "#43364b", -- oklch(0.355 0.039 312)
+  fg0 = "#f8e3fc", -- oklch(0.940 0.040 320)
+  fg1 = "#d6c0de", -- oklch(0.835 0.048 318)
+  fg2 = "#b09cb9", -- oklch(0.720 0.047 315)
+  fg3 = "#8c7c96", -- oklch(0.610 0.042 313)
 
-  -- accents
-  rosewater = "#ffc4b8", -- oklch(0.870 0.070 31)
-  pink = "#ff85c3", -- oklch(0.770 0.163 350)
-  maroon = "#e1909b", -- oklch(0.738 0.099 11)
+  -- warm accents
+  rosewater = "#ffc4b9", -- oklch(0.870 0.070 31)
+  pink = "#ff85c3", -- oklch(0.770 0.162 350)
   red = "#fe5a6b", -- oklch(0.690 0.199 18)
+
+  -- purple family (the theme's identity)
   orchid = "#e67aff", -- oklch(0.750 0.210 320)
   violet = "#bca3f8", -- oklch(0.769 0.122 297)
-  periwinkle = "#6599e6", -- oklch(0.680 0.128 258)
+  amethyst = "#8d85ed", -- oklch(0.670 0.150 285)
+
+  -- cool accents
   blue = "#6eb8fa", -- oklch(0.760 0.121 247)
   sky = "#67e3ff", -- oklch(0.855 0.116 215)
   teal = "#29cdbe", -- oklch(0.767 0.128 185)
-  seafoam = "#59ba98", -- oklch(0.720 0.105 168)
   green = "#8adf8d", -- oklch(0.829 0.140 145)
+
+  -- warm literals
   yellow = "#f0d56d", -- oklch(0.875 0.128 95)
   peach = "#f7a55f", -- oklch(0.790 0.130 60)
-  amethyst = "#8d85ed", -- oklch(0.670 0.150 285)
-  sage = "#90b97f", -- oklch(0.741 0.092 137)
-  gold = "#ccbc8b", -- oklch(0.797 0.068 93)
-  clay = "#c58c69", -- oklch(0.688 0.085 52)
 }
 
 ---Flat color table for highlight building: name -> "#hex".
@@ -53,7 +53,7 @@ local function hex_to_rgb(hex)
 end
 
 ---Blend `fg` over `bg`; `alpha` is the weight of `fg` (0 = bg, 1 = fg).
----Channel-wise sRGB mix, e.g. blend("#e979fb", "#1d171f", 0.28) = "#56325d".
+---Channel-wise sRGB mix, e.g. blend("#e67aff", "#1f1523", 0.28) = "#573161".
 function M.blend(fg, bg, alpha)
   local fr, fgc, fb = hex_to_rgb(fg)
   local br, bgc, bb = hex_to_rgb(bg)

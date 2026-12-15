@@ -23,7 +23,7 @@ function M.get(t, c, _config)
     local name, role = kind[1], kind[2]
     groups["Diagnostic" .. name] = { fg = diag[role] }
     groups["DiagnosticFloat" .. name] = { fg = diag[role], bg = t.ui.bg_float }
-    -- Washed chip: e.g. warn = blend(#efd36b, bg0, 0.24) = #524137.
+    -- Washed chip: e.g. warn = blend(#f0d56d, #1f1523, 0.24) = #514335.
     groups["DiagnosticVirtualText" .. name] = {
       fg = diag[role],
       bg = blend(diag[role], c.bg0, 0.24),

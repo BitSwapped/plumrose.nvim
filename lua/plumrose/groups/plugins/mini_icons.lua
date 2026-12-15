@@ -1,6 +1,6 @@
 -- mini.icons. Ported from the reference plugin module to plumrose accents:
--- purple = orchid, blue = blue, azure = sky (the lighter blue), gold =
--- yellow, amber = peach, jade = green, crimson = red.
+-- one palette accent per icon family (orchid, blue, sky, teal, green, yellow,
+-- peach, red) so filetypes stay distinguishable without leaving the palette.
 local M = {}
 
 function M.get(_t, c, _config)

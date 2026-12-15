@@ -92,7 +92,7 @@ function M.get(t, c, _config)
     ["@markup.heading.3"] = { fg = c.violet, bold = true },
     ["@markup.heading.4"] = { fg = c.blue, bold = true },
     ["@markup.heading.5"] = { fg = c.teal, bold = true },
-    ["@markup.heading.6"] = { fg = c.sky },
+    ["@markup.heading.6"] = { fg = c.sky, bold = true },
     ["@markup.italic"] = { italic = true },
     ["@markup.bold"] = { bold = true },
     ["@markup.strong"] = { bold = true }, -- markdown **strong** uses this one

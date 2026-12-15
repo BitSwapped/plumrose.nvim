@@ -21,11 +21,11 @@ function M.get(t, c, _config)
   groups.Cursor = { fg = ui.cursor_fg, bg = ui.cursor }
   groups.lCursor = { link = "Cursor" } -- 'guicursor' variants share the group
   -- TermCursor / TermCursorNC live in groups/terminal.lua
-  -- Cursorline stays a whisper: bg1 pulled 45% toward bg0. The number/sign/
-  -- fold gutter follows the same stripe so the line reads as one surface.
+  -- Cursorline stays a whisper: bg1 with 8% orchid. The number/sign/fold
+  -- gutter follows the same stripe so the line reads as one surface.
   groups.CursorLine = { bg = ui.bg_cursorline }
   groups.CursorColumn = { link = "CursorLine" }
-  -- ColorColumn deliberately darker-than-CursorLine alternative: bg2 vs bg1.
+  -- ColorColumn is a stronger surface stripe than CursorLine (bg2 vs the tint).
   groups.ColorColumn = { bg = ui.bg_highlight }
 
   -- Gutter -----------------------------------------------------------------
@@ -51,7 +51,9 @@ function M.get(t, c, _config)
   groups.StatusLineTermNC = { link = "StatusLineNC" }
 
   groups.TabLine = { fg = ui.fg_dim, bg = ui.bg_alt }
-  groups.TabLineSel = { fg = ui.cursor_fg, bg = ui.accent, bold = true }
+  -- Active tab: accent text on the selection tint, not a solid accent block —
+  -- solid orchid is reserved for cursor/search/identity chips.
+  groups.TabLineSel = { fg = ui.accent, bg = ui.bg_selection, bold = true }
   groups.TabLineFill = { fg = ui.fg_gutter, bg = ui.bg }
 
   -- Popup menu ---------------------------------------------------------------
@@ -67,7 +69,9 @@ function M.get(t, c, _config)
 
   -- Selection / search --------------------------------------------------------
   groups.Visual = { bg = ui.bg_selection }
-  groups.VisualNOS = { bg = ui.bg_alt }
+  -- Non-owning selection: same hue, half the strength, so it still reads as a
+  -- selection instead of a plain grey surface.
+  groups.VisualNOS = { bg = ui.bg_selection_dim }
   -- Search: violet-tinted wash, hue-separated from IncSearch's solid orchid
   -- so the current match pops against the other hits without extra noise.
   groups.Search = { fg = ui.fg, bg = ui.bg_search }
