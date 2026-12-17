@@ -3,7 +3,7 @@
 -- group so restyles propagate.
 local M = {}
 
-function M.get(t, c, _config)
+function M.get(t, _c, _config)
   local ui, diff = t.ui, t.diff
   local groups = {}
 
@@ -21,11 +21,10 @@ function M.get(t, c, _config)
   groups.Cursor = { fg = ui.cursor_fg, bg = ui.cursor }
   groups.lCursor = { link = "Cursor" } -- 'guicursor' variants share the group
   -- TermCursor / TermCursorNC live in groups/terminal.lua
-  -- Cursorline stays a whisper: bg1 with 8% orchid. The number/sign/fold
-  -- gutter follows the same stripe so the line reads as one surface.
+  -- Cursorline shares the panel surface; number/sign/fold follow it.
   groups.CursorLine = { bg = ui.bg_cursorline }
   groups.CursorColumn = { link = "CursorLine" }
-  -- ColorColumn is a stronger surface stripe than CursorLine (bg2 vs the tint).
+  -- ColorColumn is a stronger surface stripe than CursorLine.
   groups.ColorColumn = { bg = ui.surface.raised }
 
   -- Gutter -----------------------------------------------------------------
@@ -51,7 +50,7 @@ function M.get(t, c, _config)
   groups.StatusLineTermNC = { link = "StatusLineNC" }
 
   groups.TabLine = { fg = ui.fg_dim, bg = ui.surface.panel }
-  -- Active tab: accent text on the selection tint; solid orchid stays with the cursor.
+  -- Active tab uses the selection surface; solid orchid stays with the cursor.
   groups.TabLineSel = { fg = ui.accent, bg = ui.bg_selection, bold = true }
   groups.TabLineFill = { fg = ui.fg_gutter, bg = ui.surface.base }
 
@@ -63,26 +62,24 @@ function M.get(t, c, _config)
   groups.PmenuMatch = { fg = ui.accent, bg = ui.surface.panel, bold = true }
   groups.PmenuMatchSel = { fg = ui.accent, bg = ui.bg_selection, bold = true }
   groups.PmenuKind = { fg = ui.fg_dim, bg = ui.surface.panel, italic = true }
-  groups.PmenuKindSel = { fg = ui.fg_dim, bg = ui.bg_selection, italic = true }
+  groups.PmenuKindSel = { fg = ui.fg_alt, bg = ui.bg_selection, italic = true }
   groups.WildMenu = { link = "PmenuSel" }
 
   -- Selection / search --------------------------------------------------------
   groups.Visual = { bg = ui.bg_selection }
-  -- Non-owning selection: same hue, half the strength, so it still reads as a
-  -- selection instead of a plain grey surface.
+  -- Non-owning selection: one surface step dimmer than Visual.
   groups.VisualNOS = { bg = ui.bg_selection_dim }
-  -- Search uses a violet wash; the current match gets orchid text on a stronger tint.
-  groups.Search = { fg = ui.fg, bg = ui.bg_search }
-  groups.IncSearch = { fg = ui.accent, bg = ui.bg_selection, bold = true }
+  groups.Search = { fg = ui.search_fg, bg = ui.search_bg }
+  groups.IncSearch = { fg = ui.current_search_fg, bg = ui.current_search_bg, bold = true }
   groups.CurSearch = { link = "IncSearch" }
-  groups.Substitute = { fg = ui.cursor_fg, bg = c.peach }
+  groups.Substitute = { fg = ui.substitute_fg, bg = ui.substitute_bg }
 
   -- Messages ------------------------------------------------------------------
   groups.ModeMsg = { fg = ui.fg_dim }
-  groups.MoreMsg = { fg = c.sky }
+  groups.MoreMsg = { fg = t.diag.info }
   groups.Question = { link = "MoreMsg" }
-  groups.WarningMsg = { fg = c.yellow, bold = true }
-  groups.ErrorMsg = { fg = c.red, bg = diff.delete_bg, bold = true }
+  groups.WarningMsg = { fg = t.diag.warn, bold = true }
+  groups.ErrorMsg = { fg = t.diag.error, bold = true }
   groups.Directory = { fg = ui.accent }
   groups.Title = { fg = ui.accent, bold = true }
 
@@ -105,14 +102,14 @@ function M.get(t, c, _config)
   -- Spelling: `sp` sets the undercurl color. :help nvim_set_hl()
   groups.SpellBad = { sp = t.diag.error, undercurl = true }
   groups.SpellCap = { sp = t.diag.warn, undercurl = true }
-  groups.SpellRare = { sp = c.violet, undercurl = true }
+  groups.SpellRare = { sp = ui.spell_rare, undercurl = true }
   groups.SpellLocal = { sp = t.diag.hint, undercurl = true }
 
   -- Diff ------------------------------------------------------------------------
   groups.DiffAdd = { fg = diff.add, bg = diff.add_bg }
   groups.DiffChange = { fg = diff.change, bg = diff.change_bg }
   groups.DiffDelete = { fg = diff.delete, bg = diff.delete_bg }
-  groups.DiffText = { fg = ui.fg_alt, bg = diff.change_bg, bold = true }
+  groups.DiffText = { fg = ui.fg, bg = diff.text_bg, bold = true }
   -- vim's own diff syntax groups
   groups.diffAdded = { link = "DiffAdd" }
   groups.diffChanged = { link = "DiffChange" }

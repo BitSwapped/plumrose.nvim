@@ -1,40 +1,38 @@
 -- Palette: the single source of truth. Colors live here directly — no file
 -- I/O and no JSON decoding at require or load time, so `require("plumrose")`
 -- stays cheap and the plugin needs nothing but its own lua/ tree on the
--- runtime path. The oklch origins are kept as comments for the docs and the
--- future light variant.
+-- runtime path.
 local M = {}
 
 local COLORS = {
-  -- background / foreground ramps (deep plum)
-  bg0 = "#1f1523", -- oklch(0.214 0.032 315)
-  bg1 = "#291e2e", -- oklch(0.254 0.034 315)
-  bg2 = "#35283b", -- oklch(0.300 0.037 315)
-  bg3 = "#43364b", -- oklch(0.355 0.039 312)
-  fg0 = "#f8e3fc", -- oklch(0.940 0.040 320)
-  fg1 = "#d6c0de", -- oklch(0.835 0.048 318)
-  fg2 = "#b09cb9", -- oklch(0.720 0.047 315)
-  fg3 = "#8c7c96", -- oklch(0.610 0.042 313)
+  -- background / foreground ramps
+  bg0 = "#1e0e19",
+  bg1 = "#251120",
+  bg2 = "#31172a",
+  bg3 = "#45223d",
+  fg0 = "#ede0eb",
+  fg1 = "#cfbecd",
+  fg2 = "#af9aac",
+  fg3 = "#9b7f94",
 
-  -- warm accents
-  rosewater = "#ffc4b9", -- oklch(0.870 0.070 31)
-  pink = "#ff85c3", -- oklch(0.770 0.162 350)
-  red = "#fe5a6b", -- oklch(0.690 0.199 18)
+  -- accents
+  iris = "#cd8ff9",
+  cornflower = "#82b4fe",
+  mist = "#87d9ed",
+  teal = "#0ad3c0",
+  mint = "#81e886",
+  gold = "#fbc24e",
+  peach = "#ffa666",
+  rose = "#ffa8a0",
+  pink = "#ff77a2",
+  red = "#fe4a5b",
+  lilac = "#ad9eff",
+  orchid = "#e573ff",
 
-  -- purple family (the theme's identity)
-  orchid = "#e67aff", -- oklch(0.750 0.210 320)
-  violet = "#bca3f8", -- oklch(0.769 0.122 297)
-  amethyst = "#8d85ed", -- oklch(0.670 0.150 285)
-
-  -- cool accents
-  blue = "#6eb8fa", -- oklch(0.760 0.121 247)
-  sky = "#67e3ff", -- oklch(0.855 0.116 215)
-  teal = "#29cdbe", -- oklch(0.767 0.128 185)
-  green = "#8adf8d", -- oklch(0.829 0.140 145)
-
-  -- warm literals
-  yellow = "#f0d56d", -- oklch(0.875 0.128 95)
-  peach = "#f7a55f", -- oklch(0.790 0.130 60)
+  -- Diff surfaces
+  diff_add = "#2c2d28",
+  diff_change = "#2c2539",
+  diff_delete = "#3d1622",
 }
 
 ---Flat color table for highlight building: name -> "#hex".
@@ -53,7 +51,6 @@ local function hex_to_rgb(hex)
 end
 
 ---Blend `fg` over `bg`; `alpha` is the weight of `fg` (0 = bg, 1 = fg).
----Channel-wise sRGB mix, e.g. blend("#e67aff", "#1f1523", 0.28) = "#573161".
 function M.blend(fg, bg, alpha)
   local fr, fgc, fb = hex_to_rgb(fg)
   local br, bgc, bb = hex_to_rgb(bg)

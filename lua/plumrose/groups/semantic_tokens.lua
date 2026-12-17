@@ -15,6 +15,8 @@ function M.get(t, _c, _config)
     ["@lsp.type.enum"] = { link = "@type" },
     ["@lsp.type.type"] = { link = "@type" },
     ["@lsp.type.typeParameter"] = { link = "@variable.parameter" }, -- generics
+    -- A typedef name arrives as type + definition; keep the italic from TS.
+    ["@lsp.typemod.type.definition"] = { link = "@type.definition" },
 
     -- Variables / parameters / members
     ["@lsp.type.variable"] = { link = "@variable" },
@@ -24,9 +26,9 @@ function M.get(t, _c, _config)
 
     -- Functions
     ["@lsp.type.function"] = { link = "@function" },
-    ["@lsp.type.method"] = { link = "@function" }, -- methods are blue too (role map)
-    ["@lsp.type.macro"] = { link = "@function.macro" }, -- violet, like #define
-    ["@lsp.type.decorator"] = { link = "@attribute" }, -- violet, like attributes
+    ["@lsp.type.method"] = { link = "@function" }, -- methods use cornflower too
+    ["@lsp.type.macro"] = { link = "@function.macro" }, -- lilac, like #define
+    ["@lsp.type.decorator"] = { link = "@attribute" }, -- lilac, like attributes
 
     -- Namespaces
     ["@lsp.type.namespace"] = { link = "@module" },
@@ -42,11 +44,11 @@ function M.get(t, _c, _config)
     ["@lsp.type.modifier"] = { link = "@keyword" },
 
     -- typemods: the distinctions that actually matter per language server.
-    -- defaultLibrary => builtin sky; readonly => constant peach.
+    -- defaultLibrary => builtin teal/rose; readonly => constant gold.
     ["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },
     ["@lsp.typemod.method.defaultLibrary"] = { link = "@function.builtin" },
     ["@lsp.typemod.macro.defaultLibrary"] = { link = "@function.builtin" },
-    ["@lsp.typemod.variable.defaultLibrary"] = { link = "@variable.builtin" }, -- rosewater
+    ["@lsp.typemod.variable.defaultLibrary"] = { link = "@variable.builtin" }, -- rose
     ["@lsp.typemod.variable.readonly"] = { link = "@constant" },
     ["@lsp.typemod.property.readonly"] = { link = "@property" },
     ["@lsp.typemod.parameter.declaration"] = { link = "@variable.parameter" },

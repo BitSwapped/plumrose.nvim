@@ -7,7 +7,7 @@ function M.get(t, c, _config)
 
   return {
     MiniStarterHeader = { fg = c.orchid, bold = true },
-    MiniStarterFooter = { fg = c.violet, italic = true },
+    MiniStarterFooter = { fg = c.lilac, italic = true },
     MiniStarterSection = { fg = ui.accent, bold = true },
     MiniStarterItem = { fg = ui.fg_alt },
     MiniStarterItemBullet = { fg = ui.fg_gutter },

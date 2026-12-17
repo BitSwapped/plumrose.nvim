@@ -17,7 +17,7 @@ function M.get(t, _c, _config)
 
     -- Text / provenance
     LazyComment = { fg = ui.fg_gutter },
-    LazyCommit = { fg = s["variable.builtin"] }, -- commit ref, rosewater
+    LazyCommit = { fg = s["variable.builtin"] }, -- commit ref, rose
     LazyCommitIssue = { fg = s.number },
     LazyCommitType = { fg = ui.accent },
     LazyCommitScope = { fg = ui.fg_dim, italic = true },

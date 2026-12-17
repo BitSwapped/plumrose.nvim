@@ -46,7 +46,7 @@ function M.get(t, c, _config)
     SnacksDashboardDir = { fg = s.module },
     SnacksDashboardFile = { fg = ui.fg_alt, bold = true },
     SnacksDashboardSpecial = { fg = c.pink },
-    SnacksDashboardFooter = { fg = c.violet, italic = true },
+    SnacksDashboardFooter = { fg = c.lilac, italic = true },
 
     -- Indent (same vocabulary as ibl.lua)
     SnacksIndent = { fg = ui.surface.separator, nocombine = true },

@@ -24,21 +24,21 @@ function M.colors(t)
     Enum = s.type,
     Keyword = s.keyword,
     Snippet = s.special,
-    Color = s["variable.builtin"], -- rosewater
+    Color = s["variable.builtin"], -- rose
     File = s.module,
     Reference = s.property,
     Folder = s.module,
     EnumMember = s.constant,
     Constant = s.constant,
     Struct = s.type,
-    Event = s.attribute, -- violet, like preproc-ish declarations
+    Event = s.attribute, -- lilac, like preproc-ish declarations
     Operator = s.operator,
     TypeParameter = s.parameter,
   }
 end
 
 ---Build `{ [prefix .. kind] = { fg = color } }` for a kind UI.
----E.g. `K.groups("BlinkCmpKind", theme)` -> BlinkCmpKindFunction = blue, ...
+---E.g. `K.groups("BlinkCmpKind", theme)` -> BlinkCmpKindFunction = cornflower, ...
 function M.groups(prefix, t)
   local groups = {}
   for kind, color in pairs(M.colors(t)) do

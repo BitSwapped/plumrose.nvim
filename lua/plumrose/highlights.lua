@@ -31,9 +31,9 @@ local STYLE_TARGETS = {
     "Keyword", "Statement", "Conditional", "Repeat", "Label", "Exception",
     "@keyword", "@keyword.conditional", "@keyword.conditional.ternary",
     "@keyword.repeat", "@keyword.return", "@keyword.exception",
-    "@keyword.debug", "@keyword.operator",
-    -- Not included: @keyword.import / @keyword.directive (preproc role) and
-    -- @keyword.type (storage role) — they are not keyword-colored.
+    "@keyword.debug", "@keyword.operator", "@keyword.type",
+    -- Not included: @keyword.import / @keyword.directive (preproc role) —
+    -- they are not keyword-colored.
   },
   functions = {
     "Function",
@@ -68,23 +68,23 @@ local TRANSPARENT = {
 -- config.plugins (e.g. plugins = { gitsigns = false }). The lua module is
 -- used to probe the runtimepath when lazy.nvim is not around.
 local PLUGINS = {
-  { "blink", "blink.cmp", "blink.cmp" },
-  { "fzf", "fzf-lua", "fzf-lua" },
-  { "gitsigns", "gitsigns.nvim", "gitsigns" },
-  { "grug_far", "grug-far.nvim", "grug-far" },
-  { "ibl", "indent-blankline.nvim", "ibl" },
-  { "lazy", "lazy.nvim", "lazy" },
-  { "mason", "mason.nvim", "mason" },
-  { "matchup", "vim-matchup" }, -- vimscript plugin; no lua module to probe
-  { "mini_files", "mini.files", "mini.files" },
-  { "mini_icons", "mini.icons", "mini.icons" },
-  { "mini_indentscope", "mini.indentscope", "mini.indentscope" },
-  { "mini_starter", "mini.starter", "mini.starter" },
-  { "mini_surround", "mini.surround", "mini.surround" },
-  { "mini_cursorword", "mini.cursorword", "mini.cursorword" },
-  { "noice", "noice.nvim", "noice" },
-  { "numb", "numb.nvim", "numb" },
-  { "snacks", "snacks.nvim", "snacks" },
+  { "blink",            "blink.cmp",             "blink.cmp" },
+  { "fzf",              "fzf-lua",               "fzf-lua" },
+  { "gitsigns",         "gitsigns.nvim",         "gitsigns" },
+  { "grug_far",         "grug-far.nvim",         "grug-far" },
+  { "ibl",              "indent-blankline.nvim", "ibl" },
+  { "lazy",             "lazy.nvim",             "lazy" },
+  { "mason",            "mason.nvim",            "mason" },
+  { "matchup",          "vim-matchup" }, -- vimscript plugin; no lua module to probe
+  { "mini_files",       "mini.files",            "mini.files" },
+  { "mini_icons",       "mini.icons",            "mini.icons" },
+  { "mini_indentscope", "mini.indentscope",      "mini.indentscope" },
+  { "mini_starter",     "mini.starter",          "mini.starter" },
+  { "mini_surround",    "mini.surround",         "mini.surround" },
+  { "mini_cursorword",  "mini.cursorword",       "mini.cursorword" },
+  { "noice",            "noice.nvim",            "noice" },
+  { "numb",             "numb.nvim",             "numb" },
+  { "snacks",           "snacks.nvim",           "snacks" },
 }
 
 ---Is the plugin installed? lazy.nvim knows every spec (loaded or not); for
@@ -100,7 +100,7 @@ local function plugin_installed(entry)
   end
   local base = module:gsub("%.", "/")
   return #vim.api.nvim_get_runtime_file("lua/" .. base .. "/init.lua", false) > 0
-    or #vim.api.nvim_get_runtime_file("lua/" .. base .. ".lua", false) > 0
+      or #vim.api.nvim_get_runtime_file("lua/" .. base .. ".lua", false) > 0
 end
 
 ---config.plugins gating: `plugins.<key> = false/true` overrides everything;
