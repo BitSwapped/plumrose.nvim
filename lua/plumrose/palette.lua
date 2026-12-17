@@ -28,11 +28,6 @@ local COLORS = {
   red = "#fe4a5b",
   lilac = "#ad9eff",
   orchid = "#e573ff",
-
-  -- Diff surfaces
-  diff_add = "#2c2d28",
-  diff_change = "#2c2539",
-  diff_delete = "#3d1622",
 }
 
 ---Flat color table for highlight building: name -> "#hex".

@@ -81,9 +81,9 @@ function M.get(c)
       add = c.mint,
       change = c.cornflower,
       delete = c.red,
-      add_bg = c.diff_add,
-      change_bg = c.diff_change,
-      delete_bg = c.diff_delete,
+      add_bg = blend(c.mint, c.bg0, 0.14),
+      change_bg = blend(c.cornflower, c.bg0, 0.14),
+      delete_bg = blend(c.red, c.bg0, 0.14),
       -- DiffText sits a step stronger than DiffChange: 28% cornflower on bg0.
       text_bg = blend(c.cornflower, c.bg0, 0.28),
     },
