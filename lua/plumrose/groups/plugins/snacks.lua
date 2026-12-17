@@ -39,14 +39,14 @@ function M.get(t, c, _config)
     SnacksDashboardNormal = { link = "Normal" },
     SnacksDashboardTerminal = { link = "Normal" },
     SnacksDashboardTitle = { fg = ui.accent, bold = true },
-    SnacksDashboardHeader = { fg = c.orchid, bold = true },
+    SnacksDashboardHeader = { fg = ui.accent, bold = true },
     SnacksDashboardIcon = { fg = ui.accent },
     SnacksDashboardKey = { fg = s.number, bold = true },
     SnacksDashboardDesc = { fg = ui.fg_alt },
     SnacksDashboardDir = { fg = s.module },
     SnacksDashboardFile = { fg = ui.fg_alt, bold = true },
-    SnacksDashboardSpecial = { fg = c.pink },
-    SnacksDashboardFooter = { fg = c.lilac, italic = true },
+    SnacksDashboardSpecial = { fg = s.special },
+    SnacksDashboardFooter = { fg = s.preproc, italic = true },
 
     -- Indent (same vocabulary as ibl.lua)
     SnacksIndent = { fg = ui.surface.separator, nocombine = true },

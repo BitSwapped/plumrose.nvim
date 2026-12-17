@@ -2,12 +2,12 @@
 -- including the newer MiniStarterInactive.
 local M = {}
 
-function M.get(t, c, _config)
+function M.get(t, _c, _config)
   local ui, s = t.ui, t.syn
 
   return {
-    MiniStarterHeader = { fg = c.orchid, bold = true },
-    MiniStarterFooter = { fg = c.lilac, italic = true },
+    MiniStarterHeader = { fg = ui.accent, bold = true },
+    MiniStarterFooter = { fg = s.preproc, italic = true },
     MiniStarterSection = { fg = ui.accent, bold = true },
     MiniStarterItem = { fg = ui.fg_alt },
     MiniStarterItemBullet = { fg = ui.fg_gutter },
